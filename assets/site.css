@@ -225,6 +225,48 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .tile .with-rule::before { margin-bottom: .7rem; }
 .tile:hover { border-color: var(--accent); }
 .tile:hover img { transform: scale(1.045); }
+.inspection-process {
+  padding-block: clamp(2.8rem, 5vw, 5.7rem);
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 100% 0%, #54220f, transparent 62%), var(--canvas);
+}
+.inspection-process h2 { font-size: clamp(2rem, 5vw, 4.65rem); text-wrap: balance; }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem .5rem;
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.6rem, 4vw, 3.3rem) 0 clamp(1.6rem, 4vw, 2.8rem);
+}
+.process-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "number image" "title title" "text text";
+  gap: .55rem .5rem;
+  padding: clamp(.75rem, 1.6vw, 1.5rem);
+  border-top: 2px solid var(--accent);
+  border-inline: 1px solid var(--line);
+}
+.step-number {
+  grid-area: number;
+  align-self: start;
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.process-step img { grid-area: image; width: clamp(5.5rem, 10.75vw, 9.5rem); height: auto; }
+.process-step h3 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.process-step p { grid-area: text; color: var(--muted); line-height: 1.5; }
 .site-footer {
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse at 94% -15%, #b13b0c 0%, #4d200e 32%, transparent 66%), #151311;
@@ -358,6 +400,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
   .menu-toggle:not([hidden])[aria-expanded="false"] + .main-nav { display: none; }
 }
+@media (max-width: 54rem) {
+  .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 45rem) {
   .hero { min-height: clamp(25rem, 108vw, 36rem); }
   .hero-image { object-position: 65% 53%; }
@@ -382,6 +427,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .team-layout { grid-template-columns: 1fr; gap: 1.4rem; }
   .team-layout > img { height: 15rem; max-width: 30rem; object-position: center 64%; }
   .document-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 36rem) {
+  .process-steps { grid-template-columns: 1fr; }
+  .process-step {
+    grid-template-areas: "number image" "title image" "text image";
+    column-gap: .95rem;
+    padding: .85rem clamp(.75rem, 4vw, 1.2rem) 1rem;
+  }
+  .process-step img { align-self: center; width: clamp(4.25rem, 18vw, 6.25rem); }
 }
 @media (max-width: 24rem) {
   .shell { --gutter: .9rem; }
