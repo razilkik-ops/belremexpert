@@ -197,7 +197,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   isolation: isolate;
   overflow: hidden;
   display: block;
-  min-height: clamp(14rem, 25vw, 24rem);
+  aspect-ratio: 1;
   padding: clamp(.85rem, 1.7vw, 1.45rem);
   border: 1px solid #65534a;
   background: #1a1816;
@@ -211,7 +211,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 100%;
   height: 100%;
 }
-.tile img { object-fit: cover; object-position: center 59%; transition: transform .3s; }
+.tile img { object-fit: contain; }
+.tile-wide img { object-fit: cover; object-position: center 59%; transition: transform .3s; }
 .tile::before { content: ""; z-index: 0; background: linear-gradient(#171412 0%, rgba(19,16,14,.72) 21%, transparent 64%); }
 .tile span {
   position: relative;
@@ -224,7 +225,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .tile .with-rule::before { margin-bottom: .7rem; }
 .tile:hover { border-color: var(--accent); }
-.tile:hover img { transform: scale(1.045); }
+.tile-wide:hover img { transform: scale(1.045); }
 .inspection-process {
   padding-block: clamp(2.8rem, 5vw, 5.7rem);
   border-top: 1px solid var(--line);
@@ -335,6 +336,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   z-index: -2;
 }
 .banner-content { padding-block: 2.6rem 3.25rem; }
+.banner-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 31vw, 23rem);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+}
+.banner-illustration { width: 100%; height: auto; border: 1px solid var(--line); }
 .breadcrumb { display: flex; gap: .6rem; color: var(--muted); flex-wrap: wrap; font-size: .9rem; margin-bottom: 1.2rem; }
 .breadcrumb a { text-underline-offset: .2em; }
 .banner-content h1 { font-size: clamp(2.25rem, 6vw, 5.6rem); text-wrap: balance; max-width: 18ch; }
@@ -345,8 +353,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .faq-entry h2 { max-width: 41ch; font-size: clamp(1.2rem, 2.4vw, 1.85rem); line-height: 1.25; margin-bottom: .75rem; }
 .faq-entry p { max-width: 75ch; color: var(--muted); }
 .faq-entry p + p { margin-top: .65rem; }
-.team-layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 52rem) minmax(0, 17rem); align-items: start; }
-.team-layout > img { width: 100%; height: min(37vw, 25rem); object-fit: cover; border: 1px solid var(--line); }
 .document-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .document-card {
   display: grid;
@@ -420,15 +426,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .kicker::before { width: 1.35rem; }
   .overview h2 { font-size: clamp(1.55rem, 8.3vw, 3.15rem); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile-wide { grid-column: 1 / -1; }
-  .tile { min-height: max(11rem, 42vw); }
-  .tile span { font-size: clamp(.93rem, 4.1vw, 1.4rem); }
+  .tile { padding: clamp(.55rem, 2.8vw, 1rem); }
+  .tile-wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: max(11rem, 42vw); }
+  .tile span { font-size: clamp(.825rem, 3.8vw, 1.4rem); }
   .pricing-layout { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr; gap: 1.55rem; }
   .contacts { padding: 0; }
   .downloads { border-left: 0; border-top: 1px solid #72503f; padding: 1.45rem 0 0; }
-  .team-layout { grid-template-columns: 1fr; gap: 1.4rem; }
-  .team-layout > img { height: 15rem; max-width: 30rem; object-position: center 64%; }
+  .banner-split { grid-template-columns: 1fr; padding-block: 2rem; }
+  .banner-illustration { max-width: 23rem; }
   .document-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 36rem) {
