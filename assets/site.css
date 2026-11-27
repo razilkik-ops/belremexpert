@@ -267,6 +267,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   letter-spacing: -.025em;
 }
 .process-step p { grid-area: text; color: var(--muted); line-height: 1.5; }
+.pricing { padding-block: clamp(2.8rem, 5vw, 5.7rem); border-top: 1px solid var(--line); }
+.pricing-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: start; }
+.pricing h2 { font-size: clamp(2rem, 4vw, 3.85rem); text-wrap: balance; }
+.pricing p { color: var(--muted); }
+.pricing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.3rem; margin-top: 1.45rem; }
+.pricing-download { text-underline-offset: .2em; }
+.pricing-download:hover { color: var(--accent); }
 .site-footer {
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse at 94% -15%, #b13b0c 0%, #4d200e 32%, transparent 66%), #151311;
@@ -416,6 +423,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tile-wide { grid-column: 1 / -1; }
   .tile { min-height: max(11rem, 42vw); }
   .tile span { font-size: clamp(.93rem, 4.1vw, 1.4rem); }
+  .pricing-layout { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr; gap: 1.55rem; }
   .contacts { padding: 0; }
   .downloads { border-left: 0; border-top: 1px solid #72503f; padding: 1.45rem 0 0; }
