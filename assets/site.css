@@ -188,7 +188,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .intro-copy p:first-child { color: var(--ink); }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .7rem;
   margin-top: 2.2rem;
 }
@@ -338,12 +338,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .faq-entry h2 { max-width: 41ch; font-size: clamp(1.2rem, 2.4vw, 1.85rem); line-height: 1.25; margin-bottom: .75rem; }
 .faq-entry p { max-width: 75ch; color: var(--muted); }
 .faq-entry p + p { margin-top: .65rem; }
-.equipment-table { margin-block: 1.8rem; max-width: 70rem; }
-.equipment-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.equipment-table :is(td, th) { text-align: left; vertical-align: top; padding: .85rem; border: 1px solid #504039; overflow-wrap: anywhere; }
-.equipment-table thead { background: #352319; color: #ffd5bc; }
-.equipment-table tbody th { font-weight: 650; }
-.equipment-table tbody tr:nth-child(even) { background: #1e1916; }
 .team-layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 52rem) minmax(0, 17rem); align-items: start; }
 .team-layout > img { width: 100%; height: min(37vw, 25rem); object-fit: cover; border: 1px solid var(--line); }
 .document-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -419,6 +413,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .kicker::before { width: 1.35rem; }
   .overview h2 { font-size: clamp(1.55rem, 8.3vw, 3.15rem); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-wide { grid-column: 1 / -1; }
   .tile { min-height: max(11rem, 42vw); }
   .tile span { font-size: clamp(.93rem, 4.1vw, 1.4rem); }
   .footer-content { grid-template-columns: 1fr; gap: 1.55rem; }
