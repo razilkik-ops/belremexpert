@@ -16,6 +16,7 @@
 }
 :root {
   color-scheme: dark;
+  --header-height: 4.6rem;
   --canvas: #121110;
   --ink: #f6f1ed;
   --muted: #c1b6af;
@@ -26,6 +27,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html:has(.site-header) { scroll-padding-top: calc(var(--header-height) + .5rem); }
 body {
   margin: 0;
   background: var(--canvas);
@@ -89,14 +91,22 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   height: 2px;
   background: var(--accent);
 }
-.site-header { position: relative; z-index: 2; background: #131211; border-bottom: 1px solid #41352f; }
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: var(--header-height);
+  background: #131211;
+  border-bottom: 1px solid #41352f;
+}
+.site-header + main { padding-block-start: var(--header-height); }
 .site-header:has(+ main > .hero) { border-bottom: 0; }
 .header-inner {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
   gap: clamp(.85rem, 2vw, 2.1rem);
-  min-height: 4.6rem;
+  height: 100%;
 }
 .brand, .header-phone {
   display: flex;
@@ -316,7 +326,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .brand { font-size: .93rem; }
 }
 @media (max-width: 62rem) {
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .9rem; min-height: 4.25rem; padding-block: .46rem; }
+  :root { --header-height: 4.25rem; }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .9rem; padding-block: .46rem; }
+  .site-header:has(.menu-toggle[hidden]) { position: static; height: auto; }
+  .site-header:has(.menu-toggle[hidden]) + main { padding-block-start: 0; }
   .main-nav { grid-column: 1 / -1; grid-row: 2; }
   .main-nav ul { display: grid; justify-content: stretch; padding-block: .25rem .6rem; }
   .main-nav a { display: inline-flex; min-height: 2.45rem; font-size: .95rem; }
@@ -331,6 +344,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     border: 0;
     background: transparent;
     cursor: pointer;
+  }
+  .menu-toggle:not([hidden]) + .main-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    grid-area: auto;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--gutter);
+    background: #131211;
   }
   .menu-toggle:not([hidden])[aria-expanded="false"] + .main-nav { display: none; }
 }
